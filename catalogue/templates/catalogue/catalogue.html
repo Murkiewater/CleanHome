@@ -1,0 +1,67 @@
+{% extends "base_layout.html" %}
+{% load static %}
+{% block title %}Catalogue{% endblock title %}
+
+{% block content %}
+<section class="catalogue">
+    <div class="container">
+
+        <h1 class="catalogue__title">Каталог</h1>
+
+        <div class="catalogue__tabs">
+            <div class="catalogue__tabs-inner">
+                {% for element in categories %}
+                <a href="{% url 'catalogue:category_this' slug=element.slug %}" class="catalogue__tab">
+                    {{ element.title }}
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="row g-4 catalogue__grid">
+            {% for element in items %}
+            <div class="col-lg-6">
+                <article class="catalogue-card">
+                    <h2 class="catalogue-card__title">
+                        {{ element.title }}
+                    </h2>
+
+                    <a href="{% url 'catalogue:item' slug=element.slug %}" class="stock-card">
+                        <img src="{{ element.img.url }}" alt="{{ element.title }}"
+                            class="stock-card__image stock-card__image--left">
+
+                        <div class="stock-card__content">
+                            <h3>{{ element.title_short|default:"Керхер 2 в 1" }}</h3>
+                            <div class="stock-card__separator"></div>
+                            <p>Цена</p>
+                            <strong>{{ element.price }} руб / день</strong>
+                        </div>
+
+                        <img src="{% static 'img/kerherwindow.png' %}" alt=""
+                            class="stock-card__image stock-card__image--right">
+                    </a>
+
+                    <div class="catalogue-card__body">
+                        <p class="catalogue-card__price">
+                            Стоимость: {{ element.price }} руб / день
+                        </p>
+                        <p class="catalogue-card__snippet">
+                            {{ element.snippet }}
+                        </p>
+                    </div>
+                </article>
+            </div>
+            {% empty %}
+            <p>Пока в каталоге нет товаров.</p>
+            {% endfor %}
+        </div>
+
+        {% if user.is_staff %}
+        <div class="catalogue__admin">
+            <a class="btn" href="{% url 'catalogue:item_create' %}">Добавить товар</a>
+            <a class="btn" href="{% url 'catalogue:category' %}">Редактировать категории</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock content %}

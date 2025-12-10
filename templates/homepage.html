@@ -1,0 +1,199 @@
+{% extends "base_layout.html" %}
+{% load static %}
+{% block title %}Главная{% endblock title %}
+
+{% block content %}
+
+<!-- HERO / PROMO -->
+<section class="Home" style="background-image: url('{% static 'img/ad.png' %}')">
+    <div class="HomeContent">
+        <h2 class="HomeContent__title">Скидка 10%</h2>
+        <p class="HomeContent__text">На первый заказ</p>
+
+        <a class="HomeContent__button" href="{% url 'catalogue:list' %}">
+            Сделать заказ
+        </a>
+
+        <div class="HomeContent__buttonExtras">
+            <button class="HomeContent__buttonExtra" type="button">❬</button>
+            <button class="HomeContent__buttonExtra" type="button">❭</button>
+        </div>
+    </div>
+</section>
+
+<!-- STOCKS -->
+<section class="stocks">
+    <div class="container">
+        <h2>Акции</h2>
+
+        <div class="swiper stocks-swiper">
+            <div class="swiper-wrapper">
+                <!-- Слайд 1 -->
+                <div class="swiper-slide">
+                    <a href="{% url 'catalogue:list' %}" class="stock-card">
+                        <img src="{% static 'img/kerhervacum.png' %}" alt=""
+                            class="stock-card__image stock-card__image--left">
+
+                        <div class="stock-card__content">
+                            <h3>Керхер 2 в 1</h3>
+                            <div class="stock-card__separator"></div>
+                            <p>Цена</p>
+                            <strong>1500 руб / день</strong>
+                        </div>
+
+                        <img src="{% static 'img/kerherwindow.png' %}" alt=""
+                            class="stock-card__image stock-card__image--right">
+                    </a>
+                </div>
+
+                <!-- Слайд 2 (пока такой же, можешь поменять позже) -->
+                <div class="swiper-slide">
+                    <a href="{% url 'catalogue:list' %}" class="stock-card">
+                        <img src="{% static 'img/kerhervacum.png' %}" alt=""
+                            class="stock-card__image stock-card__image--left">
+
+                        <div class="stock-card__content">
+                            <h3>Керхер 2 в 1</h3>
+                            <div class="stock-card__separator"></div>
+                            <p>Цена</p>
+                            <strong>1500 руб / день</strong>
+                        </div>
+
+                        <img src="{% static 'img/kerherwindow.png' %}" alt=""
+                            class="stock-card__image stock-card__image--right">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONDITIONS -->
+<section class="Documents">
+    <img src="{% static 'img/pp.png' %}" class="DocumentsPin" alt="passport icon">
+
+    <div class="DocumentsContent">
+        <h3 class="DocumentsContent__Text">
+            Для аренды оборудования необходим паспорт!
+        </h3>
+
+        <a href="{% url 'catalogue:list' %}" class="DocumentsContent__Button">
+            Сделать заказ
+        </a>
+    </div>
+</section>
+
+<section class="Feedback">
+    <div class="container">
+        <h1 class="FeedbackTitle">Отзывы наших клиентов</h1>
+
+        <div class="FeedbackCards">
+
+            <div class="FeedbackCard">
+                <div class="FeedbackCard__Content">
+                    <img src="{% static 'img/feedbackguy.png' %}" class="FeedbackCard__Content__image"
+                        alt="Отзыв клиента">
+
+                    <div class="FeedbackCard__Content__rating">
+                        <img src="{% static 'img/star.png' %}" class="FeedbackCard__Content__rating__star" alt="">
+                        <img src="{% static 'img/star.png' %}" class="FeedbackCard__Content__rating__star" alt="">
+                        <img src="{% static 'img/star.png' %}" class="FeedbackCard__Content__rating__star" alt="">
+                        <img src="{% static 'img/star.png' %}" class="FeedbackCard__Content__rating__star" alt="">
+                        <img src="{% static 'img/star.png' %}" class="FeedbackCard__Content__rating__star" alt="">
+                    </div>
+
+                    <p class="FeedbackCard__Content__text">
+                        <strong>
+                            Ребята, должен признаться, «Чистый дом» — это лучшее, что случалось с моим домом!
+                            <br><br>
+                            Всё привезли быстро, оборудование работало как часы!
+                        </strong>
+                    </p>
+
+                    <h3 class="FeedbackCard__Content__name">Иннокентий Суворов</h3>
+                    <p class="FeedbackCard__Content__role">Предприниматель</p>
+                </div>
+            </div>
+
+            <div class="FeedbackCard">
+                <div class="FeedbackCard__Content">
+                    <img src="{% static 'img/feedbackguy.png' %}" class="FeedbackCard__Content__image"
+                        alt="Отзыв клиента">
+
+                    <div class="FeedbackCard__Content__rating">
+                        <img src="{% static 'img/star.png' %}" class="FeedbackCard__Content__rating__star" alt="">
+                        <img src="{% static 'img/star.png' %}" class="FeedbackCard__Content__rating__star" alt="">
+                        <img src="{% static 'img/star.png' %}" class="FeedbackCard__Content__rating__star" alt="">
+                        <img src="{% static 'img/star.png' %}" class="FeedbackCard__Content__rating__star" alt="">
+                        <img src="{% static 'img/star.png' %}" class="FeedbackCard__Content__rating__star" alt="">
+                    </div>
+
+                    <p class="FeedbackCard__Content__text">
+                        <strong>
+                            Постоянно беру технику в аренду у «Чистого дома».
+                            <br><br>
+                            Никаких сюрпризов — всё чисто, аккуратно и вовремя. Очень выручает перед праздниками.
+                        </strong>
+                    </p>
+
+                    <h3 class="FeedbackCard__Content__name">Мария Волкова</h3>
+                    <p class="FeedbackCard__Content__role">Маркетолог</p>
+                </div>
+            </div>
+
+            <div class="FeedbackCard">
+                <div class="FeedbackCard__Content">
+                    <img src="{% static 'img/feedbackguy.png' %}" class="FeedbackCard__Content__image"
+                        alt="Отзыв клиента">
+
+                    <div class="FeedbackCard__Content__rating">
+                        <img src="{% static 'img/star.png' %}" class="FeedbackCard__Content__rating__star" alt="">
+                        <img src="{% static 'img/star.png' %}" class="FeedbackCard__Content__rating__star" alt="">
+                        <img src="{% static 'img/star.png' %}" class="FeedbackCard__Content__rating__star" alt="">
+                        <img src="{% static 'img/star.png' %}" class="FeedbackCard__Content__rating__star" alt="">
+                        <img src="{% static 'img/star.png' %}" class="FeedbackCard__Content__rating__star" alt="">
+                    </div>
+
+                    <p class="FeedbackCard__Content__text">
+                        <strong>
+                            Отличный сервис: помогли выбрать аппарат, всё подробно объяснили.
+                            <br><br>
+                            Дом после уборки — как новый, буду ещё обращаться.
+                        </strong>
+                    </p>
+
+                    <h3 class="FeedbackCard__Content__name">Сергей Иванов</h3>
+                    <p class="FeedbackCard__Content__role">Фрилансер</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ABOUT -->
+<section class="About">
+    <div class="AboutCard" style="background-image: url('{% static "img/twowords.png" %}')">
+        <div class="AboutCard__Content">
+
+            <h2 class="AboutTitle">Пару слов о нас</h2>
+            <div class="AboutSeparator"></div>
+
+            <p class="AboutText">
+                Поверьте, тут должен быть <span class="highlight">очень крутой и воодушевляющий текст</span>,
+                почему вы должны нас выбирать, но наш СММщик ещё не вернулся с отпуска,
+                поэтому это пишет <span class="italic">дизайнер</span>
+                <span class="mute">(а он не умеет писать)</span>.
+                Он очень старается, а мы очень стараемся в плане качества сервиса,
+                поэтому можете не переживать!
+            </p>
+
+        </div>
+    </div>
+</section>
+
+
+
+
+{% endblock content %}

@@ -9,3 +9,4 @@ var swiper = new Swiper(".swiper", {
       },
     }
 });
+// if i would ever add swiper in here - this is why it is lying here
